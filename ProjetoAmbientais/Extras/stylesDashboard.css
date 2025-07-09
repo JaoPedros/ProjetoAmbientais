@@ -222,3 +222,118 @@ h2 {
   margin: 0 auto;
   max-width: 90%;
 }
+
+body.dark-mode {
+  background-color: #121212;
+  color: #ddd;
+}
+
+body.dark-mode .main-header {
+  background: #222;
+  color: #eee;
+}
+
+body.dark-mode .header-buttons a {
+  color: #eee;
+  border-color: #eee;
+}
+
+body.dark-mode .header-buttons a:hover {
+  background-color: #eee;
+  color: #121212;
+}
+
+body.dark-mode .container {
+  background-color: #1e1e1e;
+  color: #ddd;
+}
+
+body.dark-mode h2 {
+  color: #80d27e;
+}
+
+body.dark-mode .btn-success {
+  background-color: #80d27e;
+}
+
+body.dark-mode .btn-success:hover {
+  background-color: #6fb66d;
+}
+
+body.dark-mode .btn-primary {
+  background-color: #548c54;
+  color: #d0f0d0;
+}
+
+body.dark-mode .btn-primary:hover {
+  background-color: #3e683e;
+  color: #a3e096;
+}
+
+body.dark-mode .btn-info {
+  background-color: #31708f;
+  color: #d0f0d0;
+}
+
+body.dark-mode .btn-info:hover {
+  background-color: #265e6b;
+}
+
+body.dark-mode .btn-warning {
+  background-color: #d4a017;
+  color: #121212;
+}
+
+body.dark-mode .btn-warning:hover {
+  background-color: #b38b13;
+  color: #fff;
+}
+
+body.dark-mode .btn-danger {
+  background-color: #a33232;
+}
+
+body.dark-mode .btn-danger:hover {
+  background-color: #7e2626;
+}
+
+body.dark-mode .table thead tr {
+  background-color: #2e7d32;
+  color: #d0f0d0;
+}
+
+body.dark-mode .table tbody tr:hover {
+  background-color: #335533;
+}
+
+body.dark-mode .main-footer {
+  background-color: #222;
+  color: #aaa;
+}
+
+body.dark-mode .main-footer .creators {
+  opacity: 0.5;
+}
+
+body.dark-mode .perfil-banner .espaco-banner {
+  border-color: #548c54;
+}
+
+body.dark-mode .bio-usuario .conteudo-bio {
+  background-color: #2e7d32;
+  color: #cde6cd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .bio-usuario .conteudo-bio h3 {
+  color: #a3e096;
+}
+
+body.dark-mode .bio-usuario .conteudo-bio p {
+  color: #b9e6b9;
+}
+
+body.dark-mode .foto-perfil {
+  border-color: #80d27e;
+  box-shadow: 0 0 15px #80d27e;
+}

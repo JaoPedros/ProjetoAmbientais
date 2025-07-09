@@ -287,3 +287,209 @@ footer.main-footer {
     line-height: 1.4;
     margin: 0;
 }
+
+/* CONTAINER PRINCIPAL COM ANÚNCIOS LATERAIS */
+.pagina-com-anuncios {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* faz altura igual entre colunas */
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    max-width: 1920px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* BLOCO CENTRAL (MAIN) */
+.pagina-com-anuncios .container {
+    max-width: 900px;
+    width: 100%;
+}
+
+/* ANÚNCIOS LATERAIS */
+.anuncio-vertical {
+    width: 200px;          /* largura fixa */
+    background: none;      /* remove fundo branco */
+    border: none;          /* remove borda */
+    padding: 0;            /* remove padding */
+    border-radius: 0;      /* remove borda arredondada */
+    box-shadow: none;      /* remove sombra */
+    text-align: center;
+    position: sticky;
+    top: 100px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 999;
+}
+
+/* Remove legenda <p> do anúncio */
+.anuncio-vertical p {
+    display: none;
+}
+
+/* Imagem do anúncio - ocupa 100% largura e altura total do container, esticada */
+.anuncio-vertical img {
+    width: 100%;
+    height: 100vh; /* estica a imagem para a altura da viewport, pode ajustar */
+    object-fit: cover; /* cobre todo o espaço, cortando se necessário */
+    border-radius: 0;
+    margin: 0;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito hover só na imagem */
+.anuncio-vertical:hover {
+    transform: scale(1.03);
+    box-shadow: none;
+}
+
+.anuncio-vertical:hover img {
+    transform: scale(1.05);
+}
+
+/* POSICIONAMENTO ESQUERDA E DIREITA */
+.anuncio-vertical.esquerda {
+    margin-left: 10px;
+    top: 140px;
+}
+
+.anuncio-vertical.direita {
+    margin-right: 10px;
+     top: 140px; 
+}
+
+/* RESPONSIVO: ESCONDE EM TELAS PEQUENAS */
+@media (max-width: 1024px) {
+    .anuncio-vertical {
+        display: none;
+    }
+
+    .pagina-com-anuncios {
+        flex-direction: column;
+        padding: 10px;
+        align-items: center;
+    }
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #ddd;
+}
+
+body.dark-mode .main-header {
+    background-color: #222;
+    color: #eee;
+}
+
+body.dark-mode .header-buttons a {
+    color: #eee;
+    border-color: #eee;
+}
+
+body.dark-mode .header-buttons a:hover {
+    background-color: #eee;
+    color: #121212;
+}
+
+body.dark-mode .container {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .sidebar-noticias {
+    border-left-color: #444;
+    color: #ccc;
+}
+
+body.dark-mode .sidebar-noticias h3 {
+    border-bottom-color: #48c078; /* verde claro do tema */
+    color: #80d27e;
+}
+
+body.dark-mode .sidebar-noticias a {
+    color: #80d27e;
+}
+
+body.dark-mode .sidebar-noticias a:hover {
+    color: #a3e096;
+    text-decoration: underline;
+}
+
+body.dark-mode .container h1 {
+    color: #80d27e;
+}
+
+body.dark-mode .container p {
+    color: #ccc;
+}
+
+body.dark-mode .btn-outline {
+    border-color: #80d27e;
+    color: #80d27e;
+}
+
+body.dark-mode .btn-outline:hover {
+    background-color: #80d27e;
+    color: #121212;
+}
+
+body.dark-mode footer.main-footer {
+    background-color: #222;
+    color: #aaa;
+}
+
+body.dark-mode footer.main-footer .creators {
+    opacity: 0.5;
+}
+
+/* Comentários */
+body.dark-mode #comentarios {
+    border-top-color: #444;
+}
+
+body.dark-mode #comentarios h2 {
+    color: #80d27e;
+}
+
+body.dark-mode .form-comentario textarea {
+    background-color: #333;
+    border-color: #555;
+    color: #ddd;
+}
+
+body.dark-mode .form-comentario button {
+    background-color: #80d27e;
+    color: #121212;
+}
+
+body.dark-mode .form-comentario button:hover {
+    background-color: #6fb66d;
+}
+
+body.dark-mode .lista-comentarios li {
+    border-bottom-color: #444;
+}
+
+body.dark-mode .comentario-conteudo strong {
+    color: #80d27e;
+}
+
+body.dark-mode .comentario-conteudo time {
+    color: #aaa;
+}
+
+body.dark-mode .comentario-conteudo p {
+    color: #ddd;
+}
+
+/* Forçar comentários com texto preto no modo escuro */
+body.dark-mode .comentario-conteudo {
+    color: #111;
+}
+
+body.dark-mode .comentario-conteudo p,
+body.dark-mode .comentario-conteudo small,
+body.dark-mode .comentario-conteudo strong {
+    color: #111;
+}

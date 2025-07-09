@@ -23,6 +23,18 @@ $stmt->bind_param('ii', $noticiaId, $usuarioId);
 $stmt->execute();
 $result = $stmt->get_result();
 $noticia = $result->fetch_assoc();
+// Depois de $usuarioId já definido, buscar a configuração do modo escuro no banco
+$modo_escuro = false;
+$sqlModo = "SELECT modo_escuro FROM usuario_configuracoes WHERE usuario_id = ?";
+$stmtModo = $conexao->prepare($sqlModo);
+$stmtModo->bind_param('i', $usuarioId);
+$stmtModo->execute();
+$resultModo = $stmtModo->get_result();
+if ($resultModo && $resultModo->num_rows > 0) {
+    $config = $resultModo->fetch_assoc();
+    $modo_escuro = (bool)$config['modo_escuro'];
+}
+
 
 if (!$noticia) {
     die("Notícia não encontrada ou você não tem permissão para editar esta notícia.");
@@ -32,7 +44,7 @@ $erro = '';
 $sucesso = '';
 
 $titulo_val = $noticia['titulo'];
-$noticia_val = $noticia['noticia'];
+$noticia_val = $noticia['noticia']; // mantém HTML para TinyMCE
 $imagem_atual = $noticia['imagem']; // caminho relativo salvo no banco, pode estar vazio
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -92,13 +104,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <title>Editar Notícia - Ecológica Verde</title>
 
-  <link rel="stylesheet" href="../Extras/stylesNovaNtc.css" />
+  <link rel="stylesheet" href="../Extras/stylesEditarN.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
 
   <!-- TinyMCE -->
@@ -114,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     });
   </script>
 </head>
-<body>
+<body<?= $modo_escuro ? ' class="dark-mode"' : '' ?>>
 
 <header class="main-header">
   <div class="logo-container">
@@ -125,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="../index.php" class="btn-outline">Início</a>
     <a href="dashboard.php" class="btn-outline">Perfil</a>
     <a href="nova_noticia.php" class="btn-outline">Nova Notícia</a>
-    <a href="../logout.php" onclick="return confirmarLogout(event)" class="btn-outline">Sair</a>
+    <a href="../PaginasPublicas/logout.php" onclick="return confirmarLogout(event)" class="btn-outline">Sair</a>
   </nav>
 </header>
 
@@ -156,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
     <input type="file" name="imagem" id="imagem" accept=".jpg,.jpeg,.png,.gif" />
 
-    <div class="botoes">
+    <div class="botoes" style="margin-top:20px;">
       <button type="submit" class="btn-salvar">Salvar Alterações</button>
       <a href="dashboard.php" class="btn-cancelar">Cancelar</a>
       <button type="button" onclick="limparFormulario()" class="btn-limpar">Limpar Tudo</button>

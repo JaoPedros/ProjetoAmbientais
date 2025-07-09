@@ -1,5 +1,5 @@
 <?php
-// usuario.php
+// CRUDusuario/usuario.php
 session_start();
 require_once '../ConexaoEFuncoes/conexao.php'; // Ajuste o caminho
 
@@ -52,6 +52,7 @@ $resultado = mysqli_query($conexao, $sql);
                             <td>
                                 <a href="editar_usuario.php?id=<?php echo $usuario['id']; ?>">Editar</a>
                                 <a href="excluir_usuario.php?id=<?php echo $usuario['id']; ?>" onclick="return confirm('Deseja realmente excluir este usuário?');">Excluir</a>
+                                <a href="redefinir_manual.php?id=<?php echo $usuario['id']; ?>">Redefinir Senha</a>
                             </td>
                         </tr>
                     <?php endwhile; ?>

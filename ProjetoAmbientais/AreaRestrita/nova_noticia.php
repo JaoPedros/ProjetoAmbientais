@@ -8,6 +8,19 @@ protegerPagina(); // Garante que só usuários logados acessem
 // Define charset utf8mb4 para acentuação correta
 mysqli_set_charset($conexao, 'utf8mb4');
 
+// Verifica modo escuro para o usuário logado
+$usuarioId = $_SESSION['usuario_id'];
+$sqlModo = "SELECT modo_escuro FROM usuario_configuracoes WHERE usuario_id = ?";
+$stmtModo = $conexao->prepare($sqlModo);
+$stmtModo->bind_param('i', $usuarioId);
+$stmtModo->execute();
+$resultModo = $stmtModo->get_result();
+$modo_escuro = false;
+if ($resultModo && $resultModo->num_rows > 0) {
+    $config = $resultModo->fetch_assoc();
+    $modo_escuro = (bool)$config['modo_escuro'];
+}
+
 $erro = '';
 $titulo_val = '';
 $noticia_val = '';
@@ -47,20 +60,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$erro) {
-            // Prepare statement para inserir notícia com autor sendo o ID do usuário logado
             $stmt = $conexao->prepare("INSERT INTO noticias (titulo, noticia, data, autor, imagem) VALUES (?, ?, NOW(), ?, ?)");
             if (!$stmt) {
                 die("Erro no prepare: " . $conexao->error);
             }
-
-            // autor = id do usuário da sessão
-            $stmt->bind_param("ssis", $titulo, $noticia, $_SESSION['usuario_id'], $imagem_nome);
+            $stmt->bind_param("ssis", $titulo, $noticia, $usuarioId, $imagem_nome);
 
             if (!$stmt->execute()) {
                 die("Erro na execução: " . $stmt->error);
             }
 
-            // Redireciona para dashboard após sucesso
             header("Location: dashboard.php");
             exit;
         }
@@ -90,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     });
   </script>
 </head>
-<body>
+<body class="<?= $modo_escuro ? 'dark-mode' : '' ?>">
 
 <header class="main-header">
   <div class="logo-container">
@@ -101,7 +110,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="../index.php" class="btn-outline">Início</a>
     <a href="dashboard.php" class="btn-outline">Perfil</a>
     <a href="nova_noticia.php" class="btn-outline">Nova Notícia</a>
-    <!-- Corrigido: link para logout com confirmação e redirecionamento correto -->
     <a href="../logout.php" onclick="return confirmarLogout(event)" class="btn-outline">Sair</a>
   </nav>
 </header>
@@ -142,7 +150,6 @@ function confirmarLogout(event) {
     event.preventDefault();
     return false;
   }
-  // Se confirmado, o link funcionará normalmente (logout.php será chamado)
   return true;
 }
 

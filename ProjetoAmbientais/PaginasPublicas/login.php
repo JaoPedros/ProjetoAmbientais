@@ -56,6 +56,13 @@ $usuario_logado = isset($_SESSION['usuario_id']);
             <button type="submit" class="btn-outline">Entrar</button>
         </form>
 
+        <!-- Link para recuperar senha -->
+        <p style="margin-top: 10px;">
+            <a href="solicitar_recuperacao.php" style="color: #48c078; font-weight: 600; text-decoration: none;">
+                Esqueceu sua senha?
+            </a>
+        </p>
+
         <p>Não tem uma conta? <a href="cadastro.php">Cadastre-se aqui</a>.</p>
     </main>
 

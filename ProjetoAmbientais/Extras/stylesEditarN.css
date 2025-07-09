@@ -1,0 +1,313 @@
+/* Reset e estrutura básica */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background-color: #deffca;
+  color: #1b5e20;
+  min-height: 100vh;
+}
+
+/* Cabeçalho */
+.main-header {
+  background-color: #a0cfa0;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  color: white;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-icon {
+  width: 40px;
+  margin-right: 10px;
+}
+
+.logo-text {
+  height: 40px;
+}
+
+.header-buttons a {
+  color: white;
+  text-decoration: none;
+  border: 2px solid white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-left: 15px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.header-buttons a:hover {
+  background-color: white;
+  color: #48c078;
+}
+
+/* Conteúdo principal */
+.container {
+  max-width: 700px;
+  margin: 40px auto 60px;
+  padding: 0 20px;
+}
+
+/* Título */
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: #1b5e20;
+}
+
+/* Formulário de edição */
+.form-editar label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.form-editar input[type="text"],
+.form-editar textarea,
+.form-editar input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #a0cfa0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #ffffff;
+  color: #333;
+  resize: vertical;
+}
+
+textarea#noticia {
+  height: 300px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Botões de formatação */
+.format-buttons {
+  margin-bottom: 10px;
+}
+
+.format-buttons button {
+  background-color: #c8e6c9;
+  border: 1px solid #8bc34a;
+  color: #1b5e20;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  margin-right: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.format-buttons button:hover {
+  background-color: #aed581;
+}
+
+/* Botões de ação */
+.botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn-salvar {
+  background-color: #48c078;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-salvar:hover {
+  background-color: #36965a;
+}
+
+.btn-cancelar {
+  background-color: #a0cfa0;
+  color: #1b5e20;
+  text-decoration: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cancelar:hover {
+  background-color: #8cc48c;
+  color: #145214;
+}
+
+.btn-limpar {
+  background-color: #c62828;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-limpar:hover {
+  background-color: #9e1f1f;
+}
+
+/* Mensagem de erro */
+.mensagem-erro {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+  border: 1px solid #f44336;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Mensagem de sucesso */
+.mensagem-sucesso {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+  border: 1px solid #4caf50;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Rodapé */
+.main-footer {
+  background-color: #a0cfa0;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.main-footer .creators {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Modo escuro */
+body.dark-mode {
+  background-color: #121212;  /* preto suave */
+  color: #ddd;
+}
+
+body.dark-mode .main-header {
+  background-color: #222222;
+  color: #eee;
+}
+
+body.dark-mode .header-buttons a {
+  color: #eee;
+  border-color: #eee;
+}
+
+body.dark-mode .header-buttons a:hover {
+  background-color: #eee;
+  color: #121212;
+}
+
+body.dark-mode .container {
+  background-color: #1e1e1e;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+  border-radius: 8px;
+  padding: 30px 20px;
+}
+
+body.dark-mode h2 {
+  color: #90ee90; /* verde claro para título */
+}
+
+body.dark-mode .form-editar input[type="text"],
+body.dark-mode .form-editar textarea,
+body.dark-mode .form-editar input[type="file"] {
+  background-color: #2b2b2b;
+  border-color: #48c078;
+  color: #ddd;
+}
+
+body.dark-mode .form-editar input[type="text"]::placeholder,
+body.dark-mode .form-editar textarea::placeholder {
+  color: #aaa;
+}
+
+body.dark-mode .botoes button,
+body.dark-mode .botoes a {
+  box-shadow: none;
+}
+
+body.dark-mode .btn-salvar {
+  background-color: #4caf50;
+  color: #121212;
+}
+
+body.dark-mode .btn-salvar:hover {
+  background-color: #388e3c;
+  color: #fff;
+}
+
+body.dark-mode .btn-cancelar {
+  background-color: #2e7d32;
+  color: #c8e6c9;
+}
+
+body.dark-mode .btn-cancelar:hover {
+  background-color: #1b5e20;
+  color: #a5d6a7;
+}
+
+body.dark-mode .btn-limpar {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+body.dark-mode .btn-limpar:hover {
+  background-color: #7f0000;
+}
+
+body.dark-mode .mensagem-erro {
+  background-color: #660000;
+  color: #ffbcbc;
+  border-color: #ff5252;
+}
+
+body.dark-mode .mensagem-sucesso {
+  background-color: #254d24;
+  color: #a5d6a7;
+  border-color: #66bb6a;
+}
+
+body.dark-mode .main-footer {
+  background-color: #222222;
+  color: #aaa;
+}
+
+body.dark-mode .main-footer .creators {
+  opacity: 0.6;
+}
